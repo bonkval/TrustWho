@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustwho-url-detector"
+version = "1.0.0"
+description = "Local-first malicious URL detection using threat intelligence and lexical ML"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi>=0.115,<1",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "pydantic>=2.9,<3",
+  "python-dotenv>=1.0,<2",
+  "requests>=2.32,<3",
+  "scikit-learn>=1.5,<2",
+  "skops>=0.10,<1",
+  "tldextract>=5.1,<6",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27,<1", "pytest>=8.3,<9", "ruff>=0.6,<1"]
+
+[project.scripts]
+url-detector-train = "url_detector.train:main"
+url-detector-api = "url_detector.api:run"
+url-detector-update-urlhaus = "url_detector.update_urlhaus:main"
+
+[tool.setuptools.packages.find]
+include = ["url_detector*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
