@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TrustWho? explains whether a URL looks malicious using local threat intelligence and machine learning.">
+    <title>TrustWho? · URL Safety Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-field" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-sweep"></div>
+      <div class="bg-glow"></div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="TrustWho? home">
+        <span>TrustWho?</span>
+      </a>
+      <div class="header-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="systemStatus">Checking protection…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="scanner" aria-labelledby="heroTitle">
+        <div class="eyebrow">Local-first URL intelligence</div>
+        <h1 id="heroTitle">Read a link<br>before it reads you.</h1>
+        <p class="hero-copy">Paste a web address for a private, explainable risk report. TrustWho? checks known threats and studies the link's own structure — it never opens the site.</p>
+
+        <form class="scan-form" id="scanForm" novalidate>
+          <label for="urlInput">Web address to check</label>
+          <div class="input-row">
+            <input id="urlInput" name="url" type="text" maxlength="4096" autocomplete="off" spellcheck="false" placeholder="Paste a link, e.g. https://example.org" required>
+            <button class="primary-button" id="scanButton" type="submit">
+              <span class="button-label">Analyze link</span>
+              <span class="button-loader" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="form-message" id="formMessage" role="alert"></p>
+        </form>
+
+        <div class="example-row" aria-label="Example scans">
+          <span>Try an example:</span>
+          <button class="text-button example-button" type="button" data-url="https://example.org/about">Normal website</button>
+          <button class="text-button example-button" type="button" data-url="http://198.51.100.44/login/verify/account">Suspicious link</button>
+        </div>
+
+        <div class="trust-row" aria-label="Privacy and safety features">
+          <div><span class="trust-signal" aria-hidden="true"></span><strong>Never visits the link</strong><small>No downloads or page requests</small></div>
+          <div><span class="trust-signal" aria-hidden="true"></span><strong>Explainable results</strong><small>Plain-language risk signals</small></div>
+          <div><span class="trust-signal" aria-hidden="true"></span><strong>Private by default</strong><small>Runs on your own machine</small></div>
+        </div>
+      </section>
+
+      <section class="report hidden" id="report" aria-live="polite" aria-labelledby="reportTitle">
+        <div class="report-toolbar no-print">
+          <button class="back-button" id="newScanButton" type="button">← Check another link</button>
+          <div class="toolbar-actions">
+            <button class="secondary-button" id="copyButton" type="button">Copy summary</button>
+            <button class="primary-button compact" id="printButton" type="button">Print / save PDF</button>
+          </div>
+        </div>
+
+        <div class="report-heading">
+          <div>
+            <div class="eyebrow">URL analysis report</div>
+            <h2 id="reportTitle">Security assessment</h2>
+            <p class="report-url" id="reportUrl"></p>
+          </div>
+          <div class="report-id">
+            <span>Report ID</span>
+            <strong id="reportId"></strong>
+            <time id="reportTime"></time>
+          </div>
+        </div>
+
+        <article class="verdict-card" id="verdictCard">
+          <div class="gauge" id="scoreGauge" aria-hidden="true">
+            <svg viewBox="0 0 140 140" id="gaugeSvg"></svg>
+            <div class="gauge-inner"><strong id="riskScore">0</strong><span>/ 100</span></div>
+          </div>
+          <div class="verdict-copy">
+            <div class="verdict-label" id="verdictLabel"></div>
+            <h3 id="verdictHeadline"></h3>
+            <p id="verdictSummary"></p>
+          </div>
+          <div class="confidence-block">
+            <span>Verdict confidence</span>
+            <strong id="confidenceValue"></strong>
+            <small>Based on available signals</small>
+          </div>
+        </article>
+
+        <div class="section-heading">
+          <div><h3>Detection overview</h3></div>
+          <p>How each protection layer assessed this link.</p>
+        </div>
+        <div class="check-grid">
+          <article class="check-card">
+            <div class="check-top"><span class="signal-mark signal-mark-lists" aria-hidden="true"><i></i><i></i><i></i></span><span class="status-pill" id="blacklistPill"></span></div>
+            <h4>Known-threat lists</h4>
+            <p id="blacklistDescription"></p>
+          </article>
+          <article class="check-card">
+            <div class="check-top"><span class="signal-mark signal-mark-model" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="status-pill" id="modelPill"></span></div>
+            <h4>Machine-learning analysis</h4>
+            <p id="modelDescription"></p>
+          </article>
+          <article class="check-card">
+            <div class="check-top"><span class="signal-mark signal-mark-intel" aria-hidden="true"><i></i><i></i><i></i></span><span class="status-pill" id="intelPill"></span></div>
+            <h4>Community intelligence</h4>
+            <p id="intelDescription"></p>
+          </article>
+        </div>
+
+        <div class="report-columns">
+          <div>
+            <div class="section-heading compact-heading"><div><h3>Why this result?</h3></div></div>
+            <div class="indicator-list" id="indicatorList"></div>
+          </div>
+          <div>
+            <div class="section-heading compact-heading"><div><h3>Link details</h3></div></div>
+            <dl class="detail-list" id="detailList"></dl>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><h3>URL shape</h3></div>
+          <p>How this link's structure compares to a typical safe range.</p>
+        </div>
+        <div class="radar-wrap">
+          <svg id="featureRadar" viewBox="0 0 320 300"></svg>
+          <ul class="radar-legend" id="radarLegend"></ul>
+        </div>
+
+        <details class="technical-panel">
+          <summary>
+            <span><strong>Technical analysis</strong><small>For security teams and advanced review</small></span>
+            <span class="summary-action">Show details</span>
+          </summary>
+          <div class="technical-content">
+            <div class="technical-note">These measurements describe the URL text only. TrustWho? did not connect to the website.</div>
+            <div class="feature-grid" id="featureGrid"></div>
+          </div>
+        </details>
+
+        <aside class="guidance-card">
+          <div class="guidance-mark">!</div>
+          <div><h3>Use this report as one safety signal</h3><p>Automated detection can miss new attacks or flag unusual but harmless links. If a message asks for passwords, payments, downloads, or urgent action, verify it through a trusted channel before continuing.</p></div>
+        </aside>
+      </section>
+
+      <section class="recent hidden no-print" id="recentSection" aria-labelledby="recentTitle">
+        <div class="section-heading">
+          <div><h3 id="recentTitle">Scans this session</h3></div>
+          <p>Stored only until this page is closed.</p>
+        </div>
+        <svg class="history-chart" id="historyChart" viewBox="0 0 640 120"></svg>
+        <div class="recent-list" id="recentList"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="brand footer-brand"><span>TrustWho?</span></div>
+      <p>Open-source URL risk analysis. A "safe" result is not a guarantee.</p>
+      <a href="/docs">API documentation</a>
+    </footer>
+  </body>
+</html>
