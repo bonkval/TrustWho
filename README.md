@@ -1,8 +1,6 @@
 # TrustWho?
 
 > “Trust who? Trust me and I can set you free”
->
-> — Drake, “Trust Issues”
 
 TrustWho? is a local-first Python service combining exact/domain/substring blacklists with a
 scikit-learn lexical classifier. It uses only free and open-source dependencies. An
