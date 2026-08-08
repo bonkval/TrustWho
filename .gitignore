@@ -5,6 +5,7 @@ __pycache__/
 .ruff_cache/
 .venv/
 .env
+.env.example
 models/*.skops
 models/*.json
 MUD_malicious_urls_2026_V2.csv
