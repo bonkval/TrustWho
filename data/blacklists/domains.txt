@@ -1,0 +1,3 @@
+# One malicious hostname/domain per line. Subdomains are matched automatically.
+malware.test
+

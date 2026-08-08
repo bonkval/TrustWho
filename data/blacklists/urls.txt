@@ -1,0 +1,3 @@
+# Exact normalized URLs, including scheme, path, and query string.
+http://malicious.test/payload.exe
+

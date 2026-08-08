@@ -1,0 +1,3 @@
+# Case-insensitive URL substrings. Keep these specific to minimize false positives.
+/known-malware-campaign/
+
