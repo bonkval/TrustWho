@@ -2,6 +2,12 @@
 
 > “Trust who? Trust me and I can set you free”
 
+# Screenshots
+<img width="1840" height="977" alt="image" src="https://github.com/user-attachments/assets/853aaa5f-bbd4-4d98-a53e-9336315c4f89" />
+<img width="1832" height="972" alt="image" src="https://github.com/user-attachments/assets/919ef778-42f4-4260-aaec-e665445c8f68" />
+<img width="1833" height="942" alt="image" src="https://github.com/user-attachments/assets/d9d15b2b-e087-4445-905f-b2b1c109a52b" />
+<img width="1820" height="966" alt="image" src="https://github.com/user-attachments/assets/60195ef4-cde7-452a-8de1-acb49f66302d" />
+
 TrustWho? is a local-first Python service combining exact/domain/substring blacklists with a
 scikit-learn lexical classifier. It uses only free and open-source dependencies. An
 optional URLhaus integration adds current community threat intelligence.
